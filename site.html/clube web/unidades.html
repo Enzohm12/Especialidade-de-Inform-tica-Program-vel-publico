@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Cadastro - ClubeWeb</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Cadastro</h1></header>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="unidades.html">Cadastro</a>
+    <a href="mensalidades.html">Mensalidades</a>
+    <a href="caixa.html">Controle de Caixa</a>
+    <a href="custos.html">Controle de Custos</a>
+    <a href="patrimonio.html">Patrimônio</a>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>1) Cadastrar Unidade / Classe / Especialidade</h2>
+      <form>
+        <label>Nome da Unidade</label>
+        <input type="text" placeholder="Ex: Leões da Serra">
+
+        <div class="form-row" style="margin-top:8px">
+          <div class="col">
+            <label>Classe</label>
+            <select>
+              <option>Júnior</option><option>Aventureiro</option><option>Companheiro</option>
+            </select>
+          </div>
+          <div class="col">
+            <label>Especialidade</label>
+            <input type="text" placeholder="Ex: Primeiros Socorros">
+          </div>
+        </div>
+
+        <button class="primary" type="button">Adicionar Unidade / Especialidade</button>
+        <p class="hint small">(Em versão estática, clique e explique que o sistema guardaria esses dados em um banco)</p>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>2) Cadastro de Desbravadores</h2>
+      <form>
+        <label>Nome</label>
+        <input type="text" placeholder="Nome do desbravador">
+
+        <div class="form-row">
+          <div class="col">
+            <label>Unidade</label>
+            <input type="text" placeholder="Ex: Leões da Serra">
+          </div>
+          <div class="col">
+            <label>Classe</label>
+            <input type="text" placeholder="Ex: Aventureiro">
+          </div>
+        </div>
+
+        <label>Data de Nascimento</label>
+        <input type="text" placeholder="DD/MM/AAAA">
+        <button class="primary" type="button">Cadastrar Desbravador</button>
+      </form>
+
+      <h3 style="margin-top:12px">Lista de Desbravadores (exemplo)</h3>
+      <table>
+        <tr><th>Nome</th><th>Unidade</th><th>Classe</th></tr>
+        <tr><td>Lucas Silva</td><td>Leões da Serra</td><td>Aventureiro</td></tr>
+        <tr><td>Maria Costa</td><td>Leões da Serra</td><td>Companheiro</td></tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

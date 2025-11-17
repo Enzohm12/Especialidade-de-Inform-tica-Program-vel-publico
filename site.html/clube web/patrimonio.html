@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Patrimônio</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef4ff;
+            margin: 0;
+        }
+
+        .menu {
+            background: #0053a6;
+            padding: 12px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 25px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+
+        button {
+            background: #0067d6;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #c9d7ff;
+            padding: 10px;
+        }
+
+        th {
+            background: #dce7ff;
+        }
+
+        .titulo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #004b99;
+            margin-bottom: 10px;
+        }
+
+        #totalBox {
+            background: #dce7ff;
+            padding: 12px;
+            width: 250px;
+            font-size: 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <div class="menu">
+        <a href="index.html">Início</a>
+        <a href="cadastro.html">Cadastro</a>
+        <a href="mensalidades.html">Mensalidades</a>
+        <a href="caixa.html">Controle de Caixa</a>
+        <a href="custos.html">Controle de Custos</a>
+        <a href="patrimonio.html">Patrimônio</a>
+        <a href="documentacao.html">Documentação</a>
+    </div>
+
+    <div class="container">
+        <div class="titulo">Cadastro de Patrimônio</div>
+
+        <label>Nome do Item</label>
+        <input id="patNome" type="text">
+
+        <label>Categoria</label>
+        <input id="patCategoria" type="text">
+
+        <label>Valor (R$)</label>
+        <input id="patValor" type="number" step="0.01">
+
+        <label>Quantidade</label>
+        <input id="patQtd" type="number">
+
+        <label>Data de Aquisição</label>
+        <input id="patData" type="date">
+
+        <button onclick="addPatrimonio()">Registrar</button>
+
+        <table id="tabelaPat">
+            <tr>
+                <th>Item</th>
+                <th>Categoria</th>
+                <th>Valor (R$)</th>
+                <th>Quantidade</th>
+                <th>Total</th>
+                <th>Data</th>
+            </tr>
+        </table>
+
+        <div id="totalBox">Total do Patrimônio: R$ 0,00</div>
+    </div>
+
+    <script>
+        let totalPatrimonio = 0;
+
+        function addPatrimonio() {
+            let nome = document.getElementById("patNome").value;
+            let categoria = document.getElementById("patCategoria").value;
+            let valor = parseFloat(document.getElementById("patValor").value);
+            let qtd = parseInt(document.getElementById("patQtd").value);
+            let data = document.getElementById("patData").value;
+
+            if (!nome || !categoria || !valor || !qtd || !data) return;
+
+            let totalItem = valor * qtd;
+            totalPatrimonio += totalItem;
+
+            let tabela = document.getElementById("tabelaPat");
+            let linha = tabela.insertRow(-1);
+
+            linha.innerHTML = `
+                <td>${nome}</td>
+                <td>${categoria}</td>
+                <td>R$ ${valor.toFixed(2)}</td>
+                <td>${qtd}</td>
+                <td>R$ ${totalItem.toFixed(2)}</td>
+                <td>${data}</td>
+            `;
+
+            document.getElementById("totalBox").innerHTML =
+                "Total do Patrimônio: R$ " + totalPatrimonio.toFixed(2);
+
+            document.getElementById("patNome").value = "";
+            document.getElementById("patCategoria").value = "";
+            document.getElementById("patValor").value = "";
+            document.getElementById("patQtd").value = "";
+            document.getElementById("patData").value = "";
+        }
+    </script>
+
+</body>
+</html>

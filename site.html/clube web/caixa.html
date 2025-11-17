@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Caixa - ClubeWeb</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Controle de Caixa</h1></header>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="unidades.html">Cadastro</a>
+    <a href="mensalidades.html">Mensalidades</a>
+    <a href="caixa.html">Controle de Caixa</a>
+    <a href="custos.html">Controle de Custos</a>
+    <a href="patrimonio.html">Patrimônio</a>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Registrar Entrada / Saída</h2>
+      <form>
+        <label>Tipo</label>
+        <select>
+          <option>Entrada</option><option>Saída</option>
+        </select>
+        <label>Descrição</label>
+        <input type="text" placeholder="Ex: Venda de rifas / Compra de materiais">
+        <div class="form-row">
+          <div class="col"><label>Valor (R$)</label><input type="number" placeholder="0.00"></div>
+          <div class="col"><label>Data</label><input type="text" placeholder="DD/MM/AAAA"></div>
+        </div>
+        <button class="primary" type="button">Registrar</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Fluxo de Caixa (exemplo)</h2>
+      <table>
+        <tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Valor</th></tr>
+        <tr><td>01/03/2025</td><td>Entrada</td><td>Mensalidades</td><td>R$ 150,00</td></tr>
+        <tr><td>05/03/2025</td><td>Saída</td><td>Compra de material</td><td>- R$ 45,00</td></tr>
+      </table>
+      <p class="hint small">Saldo atual: R$ 105,00</p>
+    </div>
+  </div>
+</body>
+</html>

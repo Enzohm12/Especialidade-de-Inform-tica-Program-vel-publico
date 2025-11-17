@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Custos - ClubeWeb</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Controle de Custos</h1></header>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="unidades.html">Cadastro</a>
+    <a href="mensalidades.html">Mensalidades</a>
+    <a href="caixa.html">Controle de Caixa</a>
+    <a href="custos.html">Controle de Custos</a>
+    <a href="patrimonio.html">Patrimônio</a>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Registrar Custo</h2>
+      <form>
+        <label>Descrição do custo</label>
+        <input type="text" placeholder="Transporte, alimentação, material">
+        <div class="form-row">
+          <div class="col"><label>Valor (R$)</label><input type="number" placeholder="0.00"></div>
+          <div class="col"><label>Data</label><input type="text" placeholder="DD/MM/AAAA"></div>
+        </div>
+        <label>Categoria</label>
+        <select>
+          <option>Atividade</option><option>Equipamento</option><option>Transporte</option>
+        </select>
+        <button class="primary" type="button">Adicionar Custo</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Relatório de Custos</h2>
+      <table>
+        <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th></tr>
+        <tr><td>03/03/2025</td><td>Compra de contêiner</td><td>Equipamento</td><td>R$ 500,00</td></tr>
+        <tr><td>08/03/2025</td><td>Transporte passeio</td><td>Transporte</td><td>R$ 3000,00</td></tr>
+         <tr><td>24/03/2025</td><td>Campori</td><td>Inscrições</td><td>R$ 9000,00</td></tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

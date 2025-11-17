@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef4ff;
+            margin: 0;
+        }
+
+        .menu {
+            background: #0053a6;
+            padding: 12px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 25px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+
+        button {
+            background: #0067d6;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #c9d7ff;
+            padding: 10px;
+        }
+
+        th {
+            background: #dce7ff;
+        }
+
+        .titulo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #004b99;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="menu">
+      <a href="index.html">Início</a>
+    <a href="unidades.html">Cadastro</a>
+    <a href="mensalidades.html">Mensalidades</a>
+    <a href="caixa.html">Controle de Caixa</a>
+    <a href="custos.html">Controle de Custos</a>
+    <a href="patrimonio.html">Patrimônio</a>
+    </div>
+    <div class="container">
+        <div class="titulo">Cadastro de Unidades</div>
+
+        <label>Nome da Unidade</label>
+        <input id="uniNome" type="text">
+
+        <button onclick="cadUnidade()">Cadastrar</button>
+
+        <table id="tabelaUnidade">
+            <tr>
+                <th>Unidade</th>
+            </tr>
+        </table>
+    </div>
+    <div class="container">
+        <div class="titulo">Cadastro de Especialidades</div>
+
+        <label>Nome da Especialidade</label>
+        <input id="espNome" type="text">
+
+        <button onclick="cadEspecialidade()">Cadastrar</button>
+
+        <table id="tabelaEsp">
+            <tr>
+                <th>Especialidade</th>
+            </tr>
+        </table>
+    </div>
+    <div class="container">
+        <div class="titulo">Cadastro de Classes</div>
+
+        <label>Nome da Classe</label>
+        <input id="classeNome" type="text">
+
+        <button onclick="cadClasse()">Cadastrar</button>
+
+        <table id="tabelaClasse">
+            <tr>
+                <th>Classe</th>
+            </tr>
+        </table>
+    </div>
+    <div class="container">
+        <div class="titulo">Cadastro de Desbravadores</div>
+
+        <label>Nome Completo</label>
+        <input id="desbNome" type="text">
+
+        <label>Idade</label>
+        <input id="desbIdade" type="number">
+
+        <label>Unidade</label>
+        <input id="desbUnidade" type="text">
+
+        <button onclick="cadDesbravador()">Cadastrar</button>
+
+        <table id="tabelaDesb">
+            <tr>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Unidade</th>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        function cadUnidade() {
+            let nome = document.getElementById("uniNome").value;
+            if (!nome) return;
+
+            let tabela = document.getElementById("tabelaUnidade");
+            let linha = tabela.insertRow(-1);
+            linha.innerHTML = `<td>${nome}</td>`;
+
+            document.getElementById("uniNome").value = "";
+        }
+
+        function cadEspecialidade() {
+            let nome = document.getElementById("espNome").value;
+            if (!nome) return;
+
+            let tabela = document.getElementById("tabelaEsp");
+            let linha = tabela.insertRow(-1);
+            linha.innerHTML = `<td>${nome}</td>`;
+
+            document.getElementById("espNome").value = "";
+        }
+
+        function cadClasse() {
+            let nome = document.getElementById("classeNome").value;
+            if (!nome) return;
+
+            let tabela = document.getElementById("tabelaClasse");
+            let linha = tabela.insertRow(-1);
+            linha.innerHTML = `<td>${nome}</td>`;
+
+            document.getElementById("classeNome").value = "";
+        }
+
+        function cadDesbravador() {
+            let nome = document.getElementById("desbNome").value;
+            let idade = document.getElementById("desbIdade").value;
+            let unidade = document.getElementById("desbUnidade").value;
+
+            if (!nome || !idade || !unidade) return;
+
+            let tabela = document.getElementById("tabelaDesb");
+            let linha = tabela.insertRow(-1);
+            linha.innerHTML = `
+                <td>${nome}</td>
+                <td>${idade}</td>
+                <td>${unidade}</td>
+            `;
+
+            document.getElementById("desbNome").value = "";
+            document.getElementById("desbIdade").value = "";
+            document.getElementById("desbUnidade").value = "";
+        }
+    </script>
+
+</body>
+</html>
+
